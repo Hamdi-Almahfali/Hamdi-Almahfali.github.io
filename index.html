@@ -113,6 +113,34 @@ h2{font-size:30px;font-weight:800;line-height:1.05;margin-top:16px}
 .bomb:is(:hover,:focus-within) :is(.wire,.stem){stroke-dashoffset:0}
 .bomb:is(:hover,:focus-within) .barb{transform:scale(1);transition:transform .35s cubic-bezier(.3,2,.5,1) var(--t)}
 .bomb:is(:hover,:focus-within) .rose{transform:scale(1) rotate(0);transition:transform .7s cubic-bezier(.3,1.8,.5,1) var(--t)}
+
+/* movie: dune (sand + sandworms) */
+.k-Movie.dune .frame,.k-Movie.dune .face{clip-path:none;border-radius:6px 70px 6px 70px}
+.k-Movie.dune .frame{background:conic-gradient(from var(--r),#ffd48a,#e0803a,#7a3a14,#f3b562,#ffd48a);animation-duration:7s}
+.k-Movie.dune .face{border-radius:3px 67px 3px 67px;overflow:hidden;background:radial-gradient(circle at 74% 22%,#fff0c4 0 6%,#ffc272 7% 15%,#0000 32%),linear-gradient(#e8893f,#c25a22 55%,#6a2c10)}
+.k-Movie.dune .face::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(172deg,#0000 0 7px,#00000014 8px 9px),radial-gradient(120% 34% at 15% 100%,#7d3a14 0 62%,#0000 63%),radial-gradient(100% 30% at 95% 98%,#a04a1c 0 62%,#0000 63%),radial-gradient(140% 24% at 40% 80%,#d8742e 0 62%,#0000 63%)}
+.k-Movie.dune .glow{background:linear-gradient(135deg,#ffb44a,#e0602a)}
+.k-Movie.dune .tag{border-color:#fff7;color:#fff3da}
+.k-Movie.dune .art{border-radius:50%;box-shadow:0 8px 28px #3a1604aa}
+.k-Movie.dune .art::before{inset:-60%;background:repeating-conic-gradient(#f2b25c 0 6%,#8a3f16 12% 22%,#ffd89a 28%,#5a2410 36%);animation-duration:24s}
+.k-Movie.dune h2{color:#fff3da;text-shadow:0 2px 10px #3a1604}
+.grain{position:absolute;left:-6px;width:3px;height:3px;border-radius:50%;background:#ffd89a;opacity:0;animation:wind 3.5s linear infinite}
+@keyframes wind{10%{opacity:.9}to{transform:translate(320px,-34px);opacity:0}}
+.vines.worms{filter:none;overflow:visible;opacity:0;transition:opacity .2s}
+.wm{fill:none;stroke:#fff;stroke-width:64;stroke-dasharray:1;stroke-dashoffset:1.01}
+.ws{stroke:#0007;stroke-width:42;transform:translate(0,7px)}
+.wo{stroke:#2e1d0c;stroke-width:38}
+.wb{stroke:#a9824c;stroke-width:32}
+.rg{stroke:#4a3115;stroke-opacity:.65;stroke-width:32;stroke-dasharray:3 11}
+.wh{stroke:#e3c48a;stroke-width:8;stroke-opacity:.4}
+.ws,.wo,.wb,.rg,.wh{fill:none;stroke-linecap:round}
+.rg{stroke-linecap:butt}
+.dune.go .vines.worms{opacity:1;transition:none}
+.dune.go .wm,.dune.out .wm{animation:grow 1.5s ease forwards}
+.mouth{transform-box:fill-box;transform-origin:center}
+.dune.go .mouth,.dune.out .mouth{animation:pop .5s cubic-bezier(.3,1.8,.5,1) 1.3s both}
+@keyframes grow{from{stroke-dashoffset:1.01}to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.spark{display:none}}
 .k-Game .play, .k-Movie .play { display: none; }
 </style>
@@ -138,10 +166,11 @@ const ME = {
   name: "OUTLAW",
   bio: "I make music.",
   photo: "v1.png", // e.g. "me.jpg"
-  socials: {GitHub:"https://github.com/Hamdi-Almahfali/", Soundcloud:"https://soundcloud.com/fallout-cold", YouTube:"https://www.youtube.com/@The_Outlawval/", Discord:"https://https:/discord.com/users/1369740168969322647"}
+  socials: {GitHub:"https://github.com/Hamdi-Almahfali/", Soundcloud:"https://soundcloud.com/fallout-cold", YouTube:"https://www.youtube.com/@The_Outlawval/", Discord:"https://discord.com/users/1369740168969322647"}
 };
 // Each pick: [title, creator, link, image]. Leave image "" for animated art.
 const YEARS = {
+  2024: {Song:["Knot Me","Lucy Bedroque","https://open.spotify.com/track/3n6Djc8XgC8VJwe1MGmWYf?si=43ecb139e39b48d5","knot.jpg"], Movie:["Dune: Part Two","Denis Villeneuve","#","dune.jpg"], Game:["Nine Sols","Red Candle Games","#","nine.png"]},
   2026: {Song:["Toxic","Slayr","https://open.spotify.com/track/3F1ostPsVmNFzFNDfPj7ua?si=e32f05b9d2fb4bce","bloodluxe.jpg"], Movie:["Wildwood","Laika","#","wildwood.jpg"], Game:["Phantom Blade 0","S-Game","#","pbz.png"]},
   2025: {Song:["Yes, you may","Lucy Bedroque","https://open.spotify.com/track/2VRYSgoKZZamsXCqcGnEIG?si=7bf6e09091c34132","unmus.png"], Movie:["Chainsaw Man: Reze Arc","MAPPA","#","csm.jpg"], Game:["Silksong","Team Cherry","#","silk.png"]}
 };
@@ -168,7 +197,7 @@ function tilt(el){
 
 const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const fx=k=>k==='Game'?'<i class="flame"></i>'+many(14,i=>`<i class="ember" style="left:${(i*37)%95}%;animation-delay:${-i*.37}s"></i>`)
-  :k==='Song'?many(6,i=>`<i class="note" style="left:${8+i*15}%;animation-delay:${-i*.7}s">${i%2?'♪':'♫'}</i>`):'';
+  :k==='Song'?many(6,i=>`<i class="note" style="left:${8+i*15}%;animation-delay:${-i*.7}s">${i%2?'♪':'♫'}</i>`):k==='Dune'?many(16,i=>`<i class="grain" style="top:${10+(i*53)%80}%;animation-delay:${-i*.43}s"></i>`):'';
 const PATHS=[
   'M20 426C-30 370 45 330 4 270S-22 170 18 130S-8 30 60 4S140 22 170 -6',
   'M280 -14C320 50 250 90 292 150S310 260 272 300S320 390 240 414S150 392 110 420',
@@ -179,6 +208,8 @@ const VINES='<svg class="vines" viewBox="-16 -16 322 442">'+PATHS.map(d=>`<path 
 const WIRE='<svg class="vines" viewBox="-16 -16 322 442"></svg>';
 // Years whose movie card uses barbed wire + red roses instead of vines
 const BOMB_YEARS=['2025'];
+// Years whose movie card is sand-themed with sandworms on hover
+const DUNE_YEARS=['2024'];
 const ROSE='<g fill="#ff0000" stroke="#8a0000" stroke-width="1.1">'+many(5,i=>`<circle cx="${(8*Math.cos(i*1.2566)).toFixed(1)}" cy="${(8*Math.sin(i*1.2566)).toFixed(1)}" r="6.5"/>`)+'<circle r="9"/></g><path d="M0 0C2-2 5 0 4 3S-2 6-5 2S-3-7 3-7S9-1 8 4" fill="none" stroke="#8a0000" stroke-width="1.3" stroke-linecap="round"/>';
 function wire(svg){
   const NS='http://www.w3.org/2000/svg', tmp=document.createElementNS(NS,'path');
@@ -212,6 +243,34 @@ function wire(svg){
   tmp.remove();
   svg.insertAdjacentHTML('beforeend',out);
 }
+
+const WORMS=[
+  'M-60 300C-30 430 120 440 200 400S330 340 300 220S280 60 330 -30',
+  'M350 300C320 430 170 440 90 400S-40 340 -10 220S10 60 -40 -30'
+];
+const WORMSVG='<svg class="vines worms" viewBox="-16 -16 322 442"></svg>';
+const TEETH=many(14,i=>{const a=i/14*6.2832,h=.2,P=(r,t)=>`${(r*12*Math.cos(t)).toFixed(1)} ${(r*21*Math.sin(t)).toFixed(1)}`;return `<path d="M${P(1,a-h)}L${P(.35,a)}L${P(1,a+h)}Z"/>`});
+function worms(svg){
+  const NS='http://www.w3.org/2000/svg', tmp=document.createElementNS(NS,'path');
+  svg.append(tmp);
+  let defs='', body='', heads='';
+  WORMS.forEach((d,i)=>{
+    tmp.setAttribute('d',d);
+    const len=tmp.getTotalLength();
+    // the reveal mask: one fat stroke that draws itself along the path
+    defs+=`<mask id="wmask${i}" maskUnits="userSpaceOnUse" x="-300" y="-300" width="900" height="1000"><path class="wm" pathLength="1" d="${d}"/></mask>`;
+    body+=`<g mask="url(#wmask${i})">`+['ws','wo','wb','rg','wh'].map(c=>`<path class="${c}" d="${d}"/>`).join('')+'</g>';
+    const e=tmp.getPointAtLength(len), q=tmp.getPointAtLength(len-1);
+    const ang=Math.atan2(e.y-q.y,e.x-q.x), hx=e.x+Math.cos(ang)*8, hy=e.y+Math.sin(ang)*8;
+    heads+=`<g transform="translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${(ang*180/Math.PI).toFixed(0)})"><g class="mouth"><ellipse rx="16" ry="27" fill="#b88e55" stroke="#2e1d0c" stroke-width="3"/><ellipse rx="13" ry="22" fill="#1a0a04"/><g fill="#f4e6c4" stroke="#8a6a3a" stroke-width=".6">${TEETH}</g></g></g>`;
+  });
+  tmp.remove();
+  svg.insertAdjacentHTML('beforeend','<defs>'+defs+'</defs>'+body+heads);
+  // hover state in JS so the worms can fade out quickly instead of vanishing mid-frame
+  const card=svg.closest('.float'); let t=0;
+  card.addEventListener('pointerenter',()=>{clearTimeout(t);card.classList.remove('out');card.classList.add('go');});
+  card.addEventListener('pointerleave',()=>{card.classList.replace('go','out');t=setTimeout(()=>card.classList.remove('out'),220);});
+}
 function leaves(svg){
   svg.querySelectorAll('.vine').forEach(v=>{
     const len=v.getTotalLength();
@@ -226,19 +285,20 @@ function leaves(svg){
 function draw(){
   $('title').textContent=`My best of ${year}`;
   $('cards').innerHTML=Object.entries(YEARS[year]).map(([kind,[t,who,url,img]],i)=>`
-  <div class="float k-${kind}${kind==='Movie'&&BOMB_YEARS.includes(year)?' bomb':''}" style="animation-delay:${-i*1.3}s,${i*.15}s"><div class="tilt"><div class="glow"></div><div class="frame"></div>
+  <div class="float k-${kind}${kind==='Movie'&&BOMB_YEARS.includes(year)?' bomb':''}${kind==='Movie'&&DUNE_YEARS.includes(year)?' dune':''}" style="animation-delay:${-i*1.3}s,${i*.15}s"><div class="tilt"><div class="glow"></div><div class="frame"></div>
     <div class="face">
       <span class="tag">${kind} of the year</span>
       <div class="body">
         <div class="art">${img?`<img src="${img}" alt="">`:''}<a class="play" href="${url}" target="_blank" rel="noopener" aria-label="Open ${t}">▶</a></div>
         <h2>${t}</h2><p>${who}</p>
       </div>
-      ${fx(kind)}
+      ${fx(kind==='Movie'&&DUNE_YEARS.includes(year)?'Dune':kind)}
       <div class="foil"></div>
-    </div>${kind==='Movie'?(BOMB_YEARS.includes(year)?WIRE:VINES):''}</div></div>`).join('');
+    </div>${kind==='Movie'?(DUNE_YEARS.includes(year)?WORMSVG:BOMB_YEARS.includes(year)?WIRE:VINES):''}</div></div>`).join('');
   document.querySelectorAll('.tilt').forEach(tilt);
   document.querySelectorAll('.bomb .vines').forEach(wire);
-  document.querySelectorAll('.k-Movie:not(.bomb) .vines').forEach(leaves);
+  document.querySelectorAll('.dune .vines').forEach(worms);
+  document.querySelectorAll('.k-Movie:not(.bomb):not(.dune) .vines').forEach(leaves);
   [...$('years').children].forEach(b=>b.classList.toggle('on',b.textContent===year));
 }
 
